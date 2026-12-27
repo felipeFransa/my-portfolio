@@ -23,18 +23,18 @@
 
 ## 2. Conteúdo Factual & Real
 - **Título Profissional:** Desenvolvedor de Software & Criador de Interfaces
-- **Formação:** Engenharia de Software — conclusão prevista em 2026
+- **Formação:** Engenharia de Software — conclusão prevista em junho de 2027
 - **Competências Oficiais:**
   - Mobile & Cross-platform: Flutter, Dart
   - Frontend & Web: TypeScript, JavaScript, React, Next.js, HTML5, CSS3, Tailwind CSS
   - Backend & Cloud: Node.js, Firebase
   - Inteligência Artificial: Inteligência Artificial, Agentes de IA
 - **Projetos Reais:**
-  1. **Elo Recibos (Destaque Principal):**
+  1. **Elo Gestor (Destaque Principal):**
      - Descrição: Aplicativo de gestão de cobranças comunitárias, emissão de recibos e integração térmica Bluetooth.
      - CTAs Reais:
        - Google Play: `https://play.google.com/store/apps/details?id=br.com.elo.manager`
-       - App Store: `https://apps.apple.com/br/app/elo-recibos/id6761785683?l=en-GB`
+       - App Store: `https://apps.apple.com/br/app/elo-gestor/id6761785683?l=en-GB`
      - Stack: Flutter, Dart, Firebase, CoreBluetooth / ESC/POS
   2. **DriverForza:**
      - Descrição: Projeto web de simulação e experiência automotiva interativa.

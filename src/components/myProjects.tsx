@@ -1,7 +1,7 @@
 export const MyProjects = () => {
   const PROJECTS = [
     {
-      title: 'Elo Recibos',
+      title: 'Elo Gestor',
       badge: 'PRODUTO EM PRODUÇÃO',
       badgeColor: 'border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10',
       description:
@@ -17,7 +17,7 @@ export const MyProjects = () => {
         },
         {
           label: 'Ver na App Store',
-          url: 'https://apps.apple.com/br/app/elo-recibos/id6761785683?l=en-GB',
+          url: 'https://apps.apple.com/br/app/elo-gestor/id6761785683?l=en-GB',
           isPrimary: false,
           icon: 'apple',
         },

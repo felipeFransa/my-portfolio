@@ -17,7 +17,7 @@ export const Thumbnail = () => {
             {/* Badge de Formação Oficial */}
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-slate-100 dark:bg-[#172A45] border border-slate-200 dark:border-white/10 text-xs font-mono font-medium text-slate-700 dark:text-slate-300 w-fit mb-5 shadow-sm">
               <span className="w-2 h-2 rounded-full bg-[#BE123C] animate-pulse" />
-              <span>Engenharia de Software — conclusão prevista em 2026</span>
+              <span>Engenharia de Software — conclusão prevista em junho de 2027</span>
             </div>
 
             {/* Headline com SplitText do React Bits */}

@@ -66,7 +66,7 @@ export const Footer = () => {
 
             <div className="mt-6 pt-6 border-t border-slate-200/80 dark:border-white/10">
               <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
-                Engenharia de Software — Formando em 2026
+                Engenharia de Software — Conclusão em junho de 2027
               </span>
             </div>
           </div>
