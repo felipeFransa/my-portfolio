@@ -43,7 +43,7 @@ void main() {
 
   // Reserva a área do texto e do menu para manter a leitura
   float wide = smoothstep(0.46, 0.80, uv.x + 0.07 * sin(uv.y * 5.0 + t * 0.7) + 0.05 * (silk - 0.5));
-  float tall = smoothstep(0.60, 0.74, uv.y + 0.03 * sin(uv.x * 6.0 + t)) * smoothstep(0.05, 0.5, uv.x);
+  float tall = 1.7 * smoothstep(0.60, 0.70, uv.y + 0.03 * sin(uv.x * 6.0 + t)) * smoothstep(0.02, 0.42, uv.x);
   float mask = aspect < 1.0 ? tall : wide * smoothstep(0.0, 0.25, uv.y);
   mask *= 1.0 - 0.92 * smoothstep(0.86, 0.97, uv.y);
   heat = clamp(heat, 0.0, 1.15) * mask * uReveal;

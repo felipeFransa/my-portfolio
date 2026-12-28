@@ -49,6 +49,10 @@ function setStoredTheme(theme: Theme): void {
 function applyThemeToDocument(theme: Theme): void {
   if (typeof document !== 'undefined') {
     document.documentElement.classList.toggle('dark', theme === 'dark');
+    // A barra do navegador no celular acompanha o tema escolhido
+    document
+      .querySelectorAll('meta[name="theme-color"]')
+      .forEach((meta) => meta.setAttribute('content', theme === 'dark' ? '#000000' : '#ffffff'));
   }
 }
 

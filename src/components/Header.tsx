@@ -68,7 +68,7 @@ export const Header = () => {
       className="site-header fixed inset-x-0 top-0 z-50"
     >
       <div className="container-page flex h-[68px] items-center gap-3 lg:h-[84px] lg:gap-8">
-        <a href="#inicio" className="mr-auto text-[19px] font-bold [font-stretch:112%]">
+        <a href="#inicio" className="mr-auto py-2 text-[19px] font-bold [font-stretch:112%]">
           Felipe França
         </a>
 

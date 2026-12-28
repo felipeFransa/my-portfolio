@@ -21,7 +21,7 @@ export const Footer = () => {
           <a
             href={`mailto:${EMAIL}`}
             data-cursor="Escrever"
-            className="mt-6 inline-block text-[clamp(19px,2.6vw,32px)] font-bold text-orange-ink underline decoration-[3px] underline-offset-8 transition-[text-underline-offset] duration-300 ease-fluid [font-stretch:108%] [overflow-wrap:anywhere] hover:underline-offset-[12px]"
+            className="mt-5 inline-block py-1 text-[clamp(19px,2.6vw,32px)] font-bold text-orange-ink underline decoration-[3px] underline-offset-8 transition-[text-underline-offset] duration-300 ease-fluid [font-stretch:108%] [overflow-wrap:anywhere] hover:underline-offset-[12px]"
           >
             {EMAIL}
           </a>

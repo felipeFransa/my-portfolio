@@ -28,6 +28,15 @@
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+a,
+button {
+  touch-action: manipulation;
+}
+a:active {
+  opacity: 0.7;
 }
 html.lenis {
   scroll-behavior: auto; /* a inércia é do Lenis */
@@ -69,9 +78,13 @@ html.lenis {
     padding-bottom: 5px;
     transition: background-size 0.45s var(--fluid);
   }
-  .link-sweep:hover,
   .link-sweep:focus-visible {
     background-size: 100% 3px;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .link-sweep:hover {
+      background-size: 100% 3px;
+    }
   }
 }
 
@@ -146,9 +159,11 @@ html.lenis {
   transition: opacity 0.5s ease;
   pointer-events: none;
 }
-.tilt:hover::after,
-.tilt-host:hover .tilt::after {
-  opacity: 1;
+@media (hover: hover) and (pointer: fine) {
+  .tilt:hover::after,
+  .tilt-host:hover .tilt::after {
+    opacity: 1;
+  }
 }
 .tilt-host .unveil {
   perspective: 1100px;
@@ -190,37 +205,189 @@ html.lenis {
 }
 .phones {
   position: relative;
-  flex: 1;
-  min-height: 380px;
+  height: min(88vw, 440px); /* os aparelhos saem pela borda de baixo */
   perspective: 1400px;
+  view-timeline: --phones block;
 }
 .phone {
+  --w: min(47vw, 230px);
   position: absolute;
   left: 50%;
-  top: 6%;
-  width: clamp(170px, 48vw, 210px);
+  top: 0;
+  width: var(--w);
   height: auto;
-  margin-left: calc(clamp(170px, 48vw, 210px) / -2);
+  margin-left: calc(var(--w) / -2);
   border: 6px solid #000;
   border-radius: 30px;
   transform-origin: 50% 90%;
 }
 .phone-front { box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.55); }
-.phone-left { transform: translate(-44%, 7%) rotate(-11deg) scale(0.92); }
-.phone-right { transform: translate(44%, 7%) rotate(11deg) scale(0.92); }
+.phone-left { transform: translate(-41%, 9%) rotate(-8deg) scale(0.86); }
+.phone-right { transform: translate(41%, 9%) rotate(8deg) scale(0.86); }
 
 @media (min-width: 1024px) {
   .scene-stage { height: 680px; }
+  .phones { height: auto; }
   .phone {
+    --w: 248px;
     top: max(12%, 50% - 270px);
     left: 56%;
-    width: 248px;
-    margin-left: -124px;
     border-width: 8px;
     border-radius: 40px;
   }
   .phone-left { transform: translate(-50%, 6%) rotate(-10deg) scale(0.92); }
   .phone-right { transform: translate(50%, 6%) rotate(10deg) scale(0.92); }
+}
+
+/* ---------- Ártemis OS e Felivium OS ---------- */
+
+.os-card {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overflow: clip;
+  border-radius: 20px;
+  background: var(--surface);
+  padding: 28px 20px 0;
+}
+.duo {
+  display: flex;
+  justify-content: center;
+  height: min(84vw, 400px);
+  margin-top: 28px;
+}
+.duo img {
+  width: min(42vw, 200px);
+  height: auto;
+  align-self: flex-start;
+  border: 5px solid #000;
+  border-radius: 28px;
+}
+.duo img:first-child {
+  margin: 34px -22px 0 0;
+}
+.duo img:last-child {
+  z-index: 1;
+  box-shadow: 0 24px 50px -18px rgba(0, 0, 0, 0.6);
+}
+
+/* Em pé no celular, deitado no computador */
+.console {
+  display: grid;
+  grid-template: 'screen screen' auto 'pad keys' auto / 1fr 1fr;
+  gap: 18px 0;
+  align-items: center;
+  margin: 26px 0 24px;
+  padding: 16px 16px 20px;
+  border-radius: 26px 26px 48px 48px;
+  background: #2c3038;
+  box-shadow: inset 0 2px 0 #474d59, inset 0 -6px 0 #1d2026;
+  color: #fff;
+}
+.console-screen {
+  grid-area: screen;
+  display: grid;
+  overflow: hidden;
+  border: 8px solid #000;
+  border-radius: 12px;
+  background: #000;
+}
+.console-screen img {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: auto;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+.console-screen img[data-on='true'] {
+  opacity: 1;
+}
+.console-pad {
+  grid-area: pad;
+  position: relative;
+  display: flex;
+  justify-self: center;
+  border-radius: 10px;
+  background: #0c0d10;
+}
+/* braço vertical do direcional */
+.console-pad::before {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 40px;
+  height: 112px;
+  border-radius: 10px;
+  background: #0c0d10;
+  transform: translate(-50%, -50%);
+}
+.console-pad button {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 44px;
+}
+.console-pad button:first-child { justify-items: start; padding-left: 8px; }
+.console-pad button:last-child { justify-items: end; padding-right: 8px; }
+.console-pad svg {
+  width: 22px;
+  fill: #fff;
+}
+.console-pad button:active svg { fill: var(--orange); }
+.console-keys {
+  grid-area: keys;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: repeat(3, 40px);
+  grid-template-rows: repeat(3, 38px);
+}
+.console-keys > * {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #0c0d10;
+}
+.console-keys > :nth-child(1) { grid-area: 1 / 2; }
+.console-keys > :nth-child(2) { grid-area: 2 / 1; }
+.console-keys > :nth-child(3) { grid-area: 3 / 2; }
+.console-keys > button {
+  grid-area: 2 / 3;
+  width: 48px;
+  height: 48px;
+  margin: -4px;
+  background: var(--orange);
+  color: #000;
+  font-weight: 750;
+}
+.console-keys > button:active { scale: 0.9; }
+
+@media (min-width: 680px) {
+  .console {
+    grid-template: 'pad screen keys' auto / 116px 1fr 126px;
+    gap: 0 14px;
+    margin: 30px 0;
+    padding: 20px 8px;
+    border-radius: 64px;
+  }
+}
+@media (min-width: 1024px) {
+  .os-card {
+    border-radius: 28px;
+    padding: 40px 40px 0;
+  }
+  .duo {
+    flex: 1;
+    height: auto;
+    min-height: 400px;
+    max-height: 440px;
+    margin-top: 36px;
+  }
+  .duo img { width: 208px; }
+  .console { margin: auto 0; }
 }
 
 /* ---------- Competências: a linha inteira acende ---------- */
@@ -249,7 +416,7 @@ html.lenis {
 .skill-row dd {
   transition: color 0.3s ease, translate 0.6s var(--fluid);
 }
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
   .skill-row:hover::before { clip-path: inset(0); }
   .skill-row:hover dt,
   .skill-row:hover dd { color: #000; translate: 14px 0; }
@@ -302,12 +469,26 @@ html.lenis {
    Nos demais, tudo aparece no estado final. ---------- */
 
 @supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
+  /* No celular, mudar a largura da letra refaz a quebra das linhas */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) {
     .widen {
       animation: widen linear both;
       animation-timeline: view();
       animation-range: entry 0% cover 38%;
     }
+  }
+  /* No celular o leque se abre enquanto entra na tela, sem prender a rolagem */
+  @media (prefers-reduced-motion: no-preference) and (max-width: 1023px) {
+    .phone {
+      animation: linear both;
+      animation-timeline: --phones;
+      animation-range: entry 15% entry 105%;
+    }
+    .phone-front { animation-name: fan-front; }
+    .phone-left,
+    .phone-right { animation-name: fan-side; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
     .unveil {
       animation: unveil linear both;
       animation-timeline: view();
@@ -320,8 +501,8 @@ html.lenis {
     }
   }
 
-  /* Em telas baixas demais a cena fixa cortaria o conteúdo */
-  @media (prefers-reduced-motion: no-preference) and (min-height: 700px) {
+  /* Só no computador: no celular a barra do navegador muda a altura da tela no meio da cena */
+  @media (prefers-reduced-motion: no-preference) and (min-width: 1024px) and (min-height: 700px) {
     .scene {
       height: 280vh;
       view-timeline: --scene block;
@@ -364,6 +545,12 @@ html.lenis {
 @keyframes phone-side {
   0%, 52% { transform: translate(var(--from-x), 6%) scale(0.86); opacity: 0; }
   56% { opacity: 1; }
+}
+@keyframes fan-front {
+  from { transform: translateY(26%) rotate(-5deg); }
+}
+@keyframes fan-side {
+  from { transform: translate(0, 30%) scale(0.8); }
 }
 @keyframes unveil {
   from { transform: perspective(1100px) translateY(70px) rotateX(-24deg) scale(0.88); }

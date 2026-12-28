@@ -11,6 +11,10 @@ const archivo = Archivo({
 export const metadata = {
   title: 'Felipe França — Desenvolvedor de Software',
   description: 'Portfólio de Felipe França: Engenharia de Software, Flutter, Dart, React, Next.js, Firebase e Agentes de IA.',
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#ffffff' },
+    { media: '(prefers-color-scheme: dark)', color: '#000000' },
+  ],
 };
 
 export default function RootLayout({
