@@ -1,8 +1,14 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type MouseEvent } from 'react';
+import { flushSync } from 'react-dom';
 
 type Theme = 'light' | 'dark';
+
+// Ainda ausente nos tipos do TypeScript 5.1
+type DocumentWithViewTransition = Document & {
+  startViewTransition?: (update: () => void) => { ready: Promise<void> };
+};
 
 const THEME_STORAGE_KEY = 'portfolio-theme';
 
@@ -107,65 +113,54 @@ export const ThemeToggle = () => {
     };
   }, []);
 
-  const toggleTheme = () => {
+  const toggleTheme = (event: MouseEvent<HTMLButtonElement>) => {
     const nextTheme: Theme = theme === 'dark' ? 'light' : 'dark';
-    setTheme(nextTheme);
+    const applyTheme = () => {
+      flushSync(() => setTheme(nextTheme));
+      applyThemeToDocument(nextTheme);
+    };
     setStoredTheme(nextTheme);
-    applyThemeToDocument(nextTheme);
-  };
 
-  if (!mounted) {
-    return (
-      <div
-        aria-hidden="true"
-        className="w-10 h-10 rounded-xl bg-slate-200/50 dark:bg-slate-800/50 animate-pulse"
-      />
-    );
-  }
+    const doc = document as DocumentWithViewTransition;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!doc.startViewTransition || reducedMotion) {
+      applyTheme();
+      return;
+    }
+
+    // O novo tema se abre em círculo a partir do centro do botão
+    const rect = event.currentTarget.getBoundingClientRect();
+    const x = rect.left + rect.width / 2;
+    const y = rect.top + rect.height / 2;
+    const radius = Math.hypot(Math.max(x, window.innerWidth - x), Math.max(y, window.innerHeight - y));
+
+    doc
+      .startViewTransition(applyTheme)
+      .ready.then(() => {
+        document.documentElement.animate(
+          { clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+          { duration: 750, easing: 'cubic-bezier(0.65, 0, 0.35, 1)', pseudoElement: '::view-transition-new(root)' }
+        );
+      })
+      .catch(() => {
+        // Transição ignorada pelo navegador: o tema já foi aplicado
+      });
+  };
 
   return (
     <button
       type="button"
       onClick={toggleTheme}
-      aria-label={`Mudar para tema ${theme === 'dark' ? 'claro' : 'escuro'}`}
-      className="group relative flex items-center justify-center w-10 h-10 rounded-xl bg-white dark:bg-[#172A45] border border-slate-200 dark:border-white/10 shadow-sm hover:shadow-md transition-all duration-200 hover:scale-105 active:scale-95 focus:outline-none focus:ring-2 focus:ring-[#BE123C]"
+      aria-label={mounted ? `Mudar para tema ${theme === 'dark' ? 'claro' : 'escuro'}` : 'Alternar tema'}
+      className="theme-icon grid h-11 w-11 place-items-center rounded-full bg-ink text-page transition-transform duration-500 ease-fluid hover:rotate-[20deg] active:scale-90"
     >
-      {/* Icon Swap Recipe (transitions.dev) */}
-      <div className="t-icon-swap w-5 h-5" data-state={theme}>
-        {/* Ícone Sol */}
-        <span className="t-icon" data-icon="sun" aria-hidden="true">
-          <svg
-            className="w-5 h-5 text-amber-500"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"
-            />
-          </svg>
-        </span>
-
-        {/* Ícone Lua */}
-        <span className="t-icon" data-icon="moon" aria-hidden="true">
-          <svg
-            className="w-5 h-5 text-[#0A192F] dark:text-sky-300"
-            fill="none"
-            viewBox="0 0 24 24"
-            stroke="currentColor"
-            strokeWidth="2"
-          >
-            <path
-              strokeLinecap="round"
-              strokeLinejoin="round"
-              d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"
-            />
-          </svg>
-        </span>
-      </div>
+      <svg className="sun h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4" />
+        <path d="M12 2.5v2M12 19.5v2M21.5 12h-2M4.5 12h-2M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4M18.7 18.7l-1.4-1.4M6.7 6.7 5.3 5.3" />
+      </svg>
+      <svg className="moon h-5 w-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+        <path d="M20.35 15.35A9 9 0 0 1 8.65 3.65 9 9 0 1 0 20.35 15.35z" />
+      </svg>
     </button>
   );
 };

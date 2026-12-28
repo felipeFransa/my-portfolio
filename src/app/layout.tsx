@@ -1,21 +1,10 @@
 import './globals.css';
-import { Plus_Jakarta_Sans, JetBrains_Mono, Space_Grotesk } from 'next/font/google';
+import { Archivo } from 'next/font/google';
 
-const sans = Plus_Jakarta_Sans({
+const archivo = Archivo({
   subsets: ['latin'],
-  variable: '--font-sans',
-  display: 'swap',
-});
-
-const mono = JetBrains_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-  display: 'swap',
-});
-
-const display = Space_Grotesk({
-  subsets: ['latin'],
-  variable: '--font-display',
+  axes: ['wdth'],
+  variable: '--font-archivo',
   display: 'swap',
 });
 
@@ -33,7 +22,7 @@ export default function RootLayout({
     <html
       lang="pt-BR"
       suppressHydrationWarning
-      className={`${sans.variable} ${mono.variable} ${display.variable}`}
+      className={archivo.variable}
     >
       <head>
         <script
@@ -42,7 +31,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body className="min-h-screen bg-[var(--bg-base)] text-[var(--text-main)] antialiased bg-dot-pattern selection:bg-[#BE123C] selection:text-white">
+      <body className="overflow-x-clip bg-page font-sans text-[17px] leading-relaxed text-ink antialiased selection:bg-orange selection:text-black">
         {children}
       </body>
     </html>
